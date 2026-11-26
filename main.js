@@ -1347,9 +1347,16 @@ function fillPrintLetterhead(){
     const d = new Date(dateVal+'T00:00:00');
     if(!isNaN(d)) dateLabel = d.toLocaleDateString('en-GB', {day:'2-digit', month:'2-digit', year:'numeric'});
   }
+  setText('invPrintNo', document.getElementById('invoiceNo').value);
   setText('invPrintDate', dateLabel);
   setText('invPrintCashier', document.getElementById('cashierName').value);
   setText('invPrintDoctor', document.getElementById('doctorName').value);
+  const fullName = (surname + ' ' + givenName).trim();
+
+const patient = dbPatients.find(p => p.id === activePatientId)
+  || matchPatient(fullName, document.getElementById('patientPhone').value);
+
+setText('invPrintPatientId', patient ? patient.id : activePatientId);
   setText('invPrintPatientName', (surname + ' ' + givenName).trim());
   setText('invPrintGender', document.getElementById('gender').value);
   setText('invPrintAge', document.getElementById('age').value);
